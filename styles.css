@@ -1,0 +1,1276 @@
+/* Chemistry Lesson UI Styles */
+:root {
+  --primary-color: #2e1e05;
+  --secondary-color: #34a861;
+  --accent-color: #ea44358f;
+  --light-bg: #d1cece;
+  --dark-bg: #202124;
+  --text-color: #202124;
+  --light-text: #d3d7db;
+  --border-color: #b60c3f;
+  --hover-color: #dfe20a;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--light-bg);
+  padding: 0;
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+}
+
+/* Header Styles */
+header {
+  background-color: white;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.chapter-title {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.chapter-subtitle {
+  font-size: 1.2rem;
+  color: var(--light-text);
+  margin-bottom: 20px;
+}
+
+/* Navigation */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-button:hover {
+  background-color: #0d62d0;
+}
+
+.nav-button:disabled {
+  background-color: var(--border-color);
+  cursor: not-allowed;
+}
+
+.section-nav {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.section-button {
+  background-color: white;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.section-button:hover {
+  background-color: var(--hover-color);
+}
+
+.section-button.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Main Content */
+.main-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.section-header {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.section-summary {
+  font-size: 1.1rem;
+  color: var(--light-text);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+/* Key Concepts */
+.key-concepts {
+  margin: 30px 0;
+}
+
+.concept-card {
+  background-color: var(--light-bg);
+  border-left: 4px solid var(--secondary-color);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.concept-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.concept-name {
+  font-size: 1.4rem;
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+.concept-description {
+  margin-bottom: 15px;
+}
+
+.concept-properties {
+  margin: 15px 0;
+}
+
+.concept-properties ul {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+.concept-properties li {
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 5px;
+}
+
+.concept-properties li:before {
+  content: "•";
+  color: var(--secondary-color);
+  position: absolute;
+  left: 0;
+}
+
+.concept-notation {
+  background-color: #f0f7ff;
+  padding: 10px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  margin: 10px 0;
+}
+
+.concept-examples {
+  margin-top: 15px;
+}
+
+.concept-examples ul {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+.concept-examples li {
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 5px;
+  font-family: 'Courier New', monospace;
+}
+
+.concept-examples li:before {
+  content: "→";
+  color: var(--accent-color);
+  position: absolute;
+  left: 0;
+}
+
+/* Chemical Equations */
+.chemical-equation {
+  font-family: 'Courier New', monospace;
+  font-size: 1.2rem;
+  background-color: #f0f7ff;
+  padding: 15px;
+  border-radius: 4px;
+  text-align: center;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.arrow {
+  margin: 0 10px;
+  color: var(--accent-color);
+}
+
+.coefficient {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.element {
+  color: var(--text-color);
+}
+
+.subscript {
+  font-size: 0.8em;
+  vertical-align: sub;
+}
+
+.state {
+  font-size: 0.8em;
+  color: var(--light-text);
+}
+
+/* Balancing Steps */
+.balancing-steps {
+  margin: 30px 0;
+}
+
+.step-card {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: var(--transition);
+}
+
+.step-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.step-number {
+  background-color: var(--primary-color);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+.step-title {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+}
+
+.step-description {
+  margin-bottom: 15px;
+}
+
+.step-example {
+  background-color: #f0f7ff;
+  padding: 15px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  margin: 10px 0;
+}
+
+.step-note {
+  font-style: italic;
+  color: var(--light-text);
+  margin-top: 10px;
+}
+
+/* Visual Elements */
+.visual-elements {
+  margin: 30px 0;
+}
+
+.visual-card {
+  background-color: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.visual-type {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.visual-description {
+  margin-bottom: 10px;
+}
+
+.visual-hint {
+  font-style: italic;
+  color: var(--light-text);
+}
+
+/* Theorems */
+.theorems {
+  margin: 30px 0;
+}
+
+.theorem-card {
+  background-color: #fff8e1;
+  border-left: 4px solid #ffc107;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.theorem-statement {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.theorem-explanation {
+  margin-bottom: 10px;
+}
+
+.theorem-proof {
+  font-style: italic;
+}
+
+/* Examples */
+.examples {
+  margin: 30px 0;
+}
+
+.example-card {
+  background-color: #e8f5e9;
+  border-left: 4px solid var(--secondary-color);
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+.example-content {
+  font-family: 'Courier New', monospace;
+  margin-bottom: 10px;
+}
+
+.example-context {
+  font-style: italic;
+  color: var(--light-text);
+}
+
+/* Exercises */
+.exercises {
+  margin: 30px 0;
+}
+
+.exercise-card {
+  background-color: #e3f2fd;
+  border-left: 4px solid var(--primary-color);
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+.exercise-type {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.exercise-problem {
+  margin-bottom: 10px;
+}
+
+.exercise-difficulty {
+  font-size: 0.9rem;
+  color: var(--light-text);
+  margin-bottom: 5px;
+}
+
+.exercise-skill {
+  font-size: 0.9rem;
+  color: var(--light-text);
+  font-style: italic;
+}
+
+/* Teaching Resources */
+.teaching-resources {
+  margin: 30px 0;
+}
+
+.vocabulary-section, .misconceptions-section, .assessment-section, .differentiation-section {
+  margin-bottom: 30px;
+}
+
+.vocabulary-card, .misconception-card, .assessment-card {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+.vocabulary-term, .misconception-title, .assessment-type {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.vocabulary-definition, .misconception-correction, .assessment-question {
+  margin-bottom: 5px;
+}
+
+.vocabulary-symbol, .assessment-answer {
+  font-style: italic;
+  color: var(--light-text);
+}
+
+/* Practical Applications */
+.practical-applications {
+  margin: 30px 0;
+}
+
+.application-card {
+  background-color: #f5f5f5;
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+.application-context {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+/* Scientific Heritage */
+.scientific-heritage {
+  margin: 30px 0;
+}
+
+.heritage-section {
+  margin-bottom: 20px;
+}
+
+.heritage-title {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.heritage-content {
+  margin-bottom: 15px;
+}
+
+.heritage-list {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+.heritage-list li {
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 5px;
+}
+
+.heritage-list li:before {
+  content: "•";
+  color: var(--primary-color);
+  position: absolute;
+  left: 0;
+}
+
+/* Interactive Elements */
+.interactive-equation {
+  background-color: #f0f7ff;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 30px 0;
+}
+
+.interactive-equation-title {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.equation-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.coefficient-input {
+  width: 50px;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.check-button {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.check-button:hover {
+  background-color: #2d9448;
+}
+
+.equation-feedback {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.correct {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.incorrect {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* Quiz Section */
+.quiz-section {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin: 30px 0;
+}
+
+.quiz-title {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.quiz-question {
+  margin-bottom: 30px;
+}
+
+.question-text {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.option:hover {
+  background-color: var(--hover-color);
+}
+
+.option.selected {
+  background-color: var(--hover-color);
+  border-color: var(--primary-color);
+}
+
+.option input {
+  margin-right: 10px;
+}
+
+.submit-quiz {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+  margin-top: 20px;
+}
+
+.submit-quiz:hover {
+  background-color: #0d62d0;
+}
+
+.quiz-results {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 4px;
+  background-color: #e8f5e9;
+}
+
+.score {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+/* Progress Tracker */
+.progress-tracker {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  z-index: 100;
+}
+
+.progress-title {
+  font-size: 1rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  height: 10px;
+  background-color: var(--border-color);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--secondary-color);
+  transition: width 0.5s ease;
+}
+
+/* Footer */
+footer {
+  background-color: var(--dark-bg);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.footer-link {
+  color: white;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-link:hover {
+  color: var(--primary-color);
+}
+
+.copyright {
+  margin-top: 20px;
+  color: var(--light-text);
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .chapter-title {
+    font-size: 1.8rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+  
+  .nav-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .nav-button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .section-nav {
+    justify-content: center;
+  }
+  
+  .progress-tracker {
+    bottom: 10px;
+    right: 10px;
+    padding: 10px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .nav-container, .section-nav, .progress-tracker, .interactive-equation, .quiz-section {
+    display: none;
+  }
+  
+  .section {
+    display: block !important;
+    break-inside: avoid;
+  }
+  
+  .main-content {
+    box-shadow: none;
+    padding: 0;
+  }
+  
+  body {
+    background-color: white;
+  }
+  
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+  
+  header {
+    position: static;
+    box-shadow: none;
+  }
+  
+  footer {
+    background-color: white;
+    color: var(--text-color);
+  }
+}
+
+/* Animation for chemical reactions */
+@keyframes reaction {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-reaction {
+  animation: reaction 1s ease;
+}
+
+/* Tooltip styles */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted var(--primary-color);
+  cursor: help;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  width: 200px;
+  background-color: var(--dark-bg);
+  color: white;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -100px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Tab system for resources */
+.tab-container {
+  margin: 30px 0;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  background-color: white;
+  border: 1px solid transparent;
+  border-bottom: none;
+  margin-right: 5px;
+  border-radius: 4px 4px 0 0;
+}
+
+.tab.active {
+  background-color: white;
+  border-color: var(--border-color);
+  border-bottom-color: white;
+  margin-bottom: -1px;
+  color: var(--primary-color);
+}
+
+.tab-content {
+  display: none;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  border-top: none;
+  background-color: white;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Periodic table reference */
+.periodic-table {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 2px;
+  margin: 30px 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.element-box {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.element-box:hover {
+  transform: scale(1.1);
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+
+.element-symbol {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.element-number {
+  font-size: 0.7rem;
+  color: var(--light-text);
+}
+
+/* Element categories */
+.metal {
+  background-color: #ffcdd2;
+}
+
+.nonmetal {
+  background-color: #c8e6c9;
+}
+
+.metalloid {
+  background-color: #fff9c4;
+}
+
+.noble-gas {
+  background-color: #bbdefb;
+}
+
+.alkali-metal {
+  background-color: #f8bbd0;
+}
+
+.alkaline-earth {
+  background-color: #d1c4e9;
+}
+
+.transition-metal {
+  background-color: #b2dfdb;
+}
+
+/* Element details modal */
+.element-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.element-modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.element-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.element-modal-title {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--light-text);
+}
+
+.element-properties {
+  margin-bottom: 20px;
+}
+
+.property {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.property-name {
+  font-weight: bold;
+  width: 150px;
+}
+
+/* Equation builder */
+.equation-builder {
+  margin: 30px 0;
+  padding: 20px;
+  background-color: #f0f7ff;
+  border-radius: 8px;
+}
+
+.equation-builder-title {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.equation-components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.component {
+  padding: 8px 15px;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: grab;
+}
+
+.equation-workspace {
+  min-height: 100px;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.workspace-component {
+  padding: 8px 15px;
+  background-color: white;
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  cursor: move;
+}
+
+.clear-workspace {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.clear-workspace:hover {
+  background-color: #d32f2f;
+}
+
+/* Reaction simulator */
+.reaction-simulator {
+  margin: 30px 0;
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.simulator-title {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.reaction-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.reaction-option {
+  padding: 10px 20px;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.reaction-option:hover {
+  border-color: var(--primary-color);
+  background-color: var(--hover-color);
+}
+
+.reaction-option.selected {
+  border-color: var(--primary-color);
+  background-color: var(--hover-color);
+}
+
+.simulation-area {
+  height: 300px;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.molecule {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.start-simulation {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.start-simulation:hover {
+  background-color: #2d9448;
+}
+
+/* Glossary */
+.glossary {
+  margin: 30px 0;
+}
+
+.glossary-title {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.glossary-list {
+  column-count: 2;
+  column-gap: 40px;
+}
+
+@media (max-width: 768px) {
+  .glossary-list {
+    column-count: 1;
+  }
+}
+
+.glossary-item {
+  break-inside: avoid;
+  margin-bottom: 20px;
+}
+
+.glossary-term {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.glossary-definition {
+  margin-bottom: 5px;
+}
+
+/* Print button */
+.print-button {
+  background-color: var(--light-text);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.print-button:hover {
+  background-color: #3c4043;
+}
+
+/* Accessibility features */
+.accessibility-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.font-size-control, .contrast-control {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.font-size-control:hover, .contrast-control:hover {
+  background-color: var(--hover-color);
+}
+
+.large-text {
+  font-size: 1.2em;
+}
+
+.high-contrast {
+  --text-color: black;
+  --light-text: #333;
+  --light-bg: white;
+  --border-color: black;
+  --hover-color: #ddd;
+  --primary-color: #0047b3;
+  --secondary-color: #006400;
+  --accent-color: #b30000;
+}
